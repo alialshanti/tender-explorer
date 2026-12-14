@@ -1,4 +1,11 @@
 import { Inbox } from "lucide-react";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 
 type EmptyStateProps = {
   title: string;
@@ -7,10 +14,14 @@ type EmptyStateProps = {
 
 export function EmptyState({ title, description }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center rounded-md border border-dashed bg-card px-4 py-12 text-center">
-      <Inbox className="mb-3 size-8 text-muted-foreground" />
-      <p className="font-semibold">{title}</p>
-      {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
-    </div>
+    <Empty className="rounded-md border bg-card py-12">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <Inbox />
+        </EmptyMedia>
+        <EmptyTitle>{title}</EmptyTitle>
+        {description && <EmptyDescription>{description}</EmptyDescription>}
+      </EmptyHeader>
+    </Empty>
   );
 }
