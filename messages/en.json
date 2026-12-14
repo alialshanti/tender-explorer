@@ -13,5 +13,8 @@
   },
   "SavedPage": {
     "title": "Saved tenders"
-  }
+  },
+  "Common": {
+  "retry": "Try again"
+}
 }
