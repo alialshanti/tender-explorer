@@ -1,17 +1,15 @@
 "use client";
 
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
 import { useSavedTenders } from "@/features/tenders/saved-tenders-context";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { LocaleSwitch } from "./locale-switch";
 
 export function SiteHeader() {
   const t = useTranslations("Header");
-  const locale = useLocale();
   const pathname = usePathname();
-  const otherLocale = locale === "ar" ? "en" : "ar";
   const format = useFormatter();
   const { savedIds, isReady } = useSavedTenders();
   const showSavedCount = isReady && savedIds.length > 0;
@@ -47,16 +45,7 @@ export function SiteHeader() {
             </Link>
           ))}
 
-          <Link
-            href={pathname}
-            locale={otherLocale}
-            className={cn(
-              buttonVariants({ variant: "outline", size: "sm" }),
-              "border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground",
-            )}
-          >
-            {t("switchLanguage")}
-          </Link>
+          <LocaleSwitch />
         </nav>
       </div>
     </header>
