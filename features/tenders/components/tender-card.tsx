@@ -47,7 +47,7 @@ export function TenderCard({ tender }: { tender: Tender }) {
           <Button
             variant="ghost"
             size="icon"
-            className="-me-2 -mt-1"
+            className="-me-2 -mt-1 cursor-pointer"
             onClick={() => toggleSaved(tender.id)}
           >
             {saved ? <BookmarkCheck className="text-highlight" /> : <Bookmark />}
