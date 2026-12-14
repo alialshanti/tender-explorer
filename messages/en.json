@@ -1,5 +1,17 @@
 {
   "Metadata": {
     "title": "Tender Explorer"
+  },
+  "Header": {
+    "brand": "Munafasat",
+    "tenders": "Tenders",
+    "saved": "Saved",
+    "switchLanguage": "العربية"
+  },
+  "TendersPage": {
+    "title": "Tenders"
+  },
+  "SavedPage": {
+    "title": "Saved tenders"
   }
 }

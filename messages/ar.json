@@ -1,5 +1,17 @@
 {
   "Metadata": {
     "title": "مستكشف المناقصات"
+  },
+  "Header": {
+    "brand": "منافَسات",
+    "tenders": "المناقصات",
+    "saved": "المحفوظة",
+    "switchLanguage": "English"
+  },
+  "TendersPage": {
+    "title": "المناقصات"
+  },
+  "SavedPage": {
+    "title": "المناقصات المحفوظة"
   }
 }
