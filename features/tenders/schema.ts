@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { CATEGORIES, REGIONS, STATUSES } from "./constants";
+import { routing } from "@/i18n/routing";
+import { CATEGORIES, REGIONS, SORT_ORDERS, STATUSES } from "./constants";
 
 const localizedTextSchema = z.object({
   ar: z.string().min(1),
@@ -26,3 +27,23 @@ export type Tender = z.infer<typeof tenderSchema>;
 export type TenderCategory = Tender["category"];
 export type TenderStatus = Tender["status"];
 export type TenderRegion = Tender["region"];
+
+
+
+export const tenderQuerySchema = z.object({
+  locale: z.enum(routing.locales).catch(routing.defaultLocale),
+  q: z.string().trim().max(100).catch(""),
+  category: z.enum(CATEGORIES).optional().catch(undefined),
+  status: z.enum(STATUSES).optional().catch(undefined),
+  region: z.enum(REGIONS).optional().catch(undefined),
+  sort: z.enum(SORT_ORDERS).catch("deadline_asc"),
+  page: z.coerce.number().int().min(1).catch(1),
+  ids: z
+    .string()
+    .transform((value) => value.split(",").filter(Boolean))
+    .optional()
+    .catch(undefined),
+});
+
+export type TenderQuery = z.infer<typeof tenderQuerySchema>;
+export type SortOrder = TenderQuery["sort"];
