@@ -12,10 +12,14 @@
     "title": "Tenders",
     "error": "Couldn't load tenders.",
     "emptyTitle": "No matching tenders",
-    "emptyDescription": "Try changing your search or filters."
+    "emptyDescription": "Try changing your search or filters.",
+    "resultsCount": "{count, plural, one {# tender} other {# tenders}}"
   },
   "SavedPage": {
-    "title": "Saved tenders"
+    "title": "Saved tenders",
+    "emptyTitle": "No saved tenders yet",
+    "emptyDescription": "Save tenders you're interested in from the tenders page to find them here.",
+    "error": "Couldn't load saved tenders."
   },
   "Common": {
   "retry": "Try again"
@@ -50,5 +54,9 @@
   "all": "All",
   "deadline_asc": "Soonest deadline",
   "deadline_desc": "Latest deadline"
+},
+"Pagination": {
+  "previous": "Previous",
+  "next": "Next"
 }
 }

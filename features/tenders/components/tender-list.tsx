@@ -4,19 +4,25 @@ import { useLocale, useTranslations } from "next-intl";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorState } from "@/components/shared/error-state";
 import type { Locale } from "@/i18n/routing";
-import { useTenders } from "../hooks/use-tenders";
-import { TenderCard } from "./tender-card";
-import { TenderListSkeleton } from "./tender-list-skeleton";
 import { useTenderFilters } from "../hooks/use-tender-filters";
+import { useTenders } from "../hooks/use-tenders";
+import { TenderCardList } from "./tender-card-list";
+import { TenderListSkeleton } from "./tender-list-skeleton";
+import { TenderPagination } from "./tender-pagination";
 
 export function TenderList() {
   const t = useTranslations("TendersPage");
   const locale = useLocale() as Locale;
-const { searchParams } = useTenderFilters();
-const { data, isPending, isError, refetch } = useTenders({
-  ...Object.fromEntries(searchParams),
-  locale,
-});
+  const { searchParams, setFilter, getPageHref } = useTenderFilters();
+  const { data, isPending, isError, refetch } = useTenders({
+    ...Object.fromEntries(searchParams),
+    locale,
+  });
+
+  function handlePageChange(page: number) {
+    setFilter("page", page === 1 ? "" : String(page));
+    window.scrollTo({ top: 0 });
+  }
 
   if (isPending) {
     return <TenderListSkeleton />;
@@ -31,12 +37,17 @@ const { data, isPending, isError, refetch } = useTenders({
   }
 
   return (
-    <ul className="space-y-3">
-        {data.items.map((tender) => (
-        <li key={tender.id}>
-            <TenderCard tender={tender} />
-        </li>
-        ))}
-    </ul>
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">{t("resultsCount", { count: data.total })}</p>
+
+      <TenderCardList tenders={data.items} />
+
+      <TenderPagination
+        page={data.page}
+        totalPages={data.totalPages}
+        getPageHref={getPageHref}
+        onPageChange={handlePageChange}
+      />
+    </div>
   );
 }

@@ -30,5 +30,17 @@ export function useTenderFilters() {
     router.replace(`${pathname}?${params}`, { scroll: false });
   }
 
-  return { searchParams, filters, setFilter };
+  function getPageHref(page: number) {
+    const params = new URLSearchParams(searchParams);
+
+    if (page === 1) {
+      params.delete("page");
+    } else {
+      params.set("page", String(page));
+    }
+
+    return `?${params}`;
+  }
+
+  return { searchParams, filters, setFilter, getPageHref };
 }
