@@ -55,6 +55,9 @@
   "deadline_asc": "Soonest deadline",
   "deadline_desc": "Latest deadline"
 },
+"CategoryChart": {
+  "title": "Tenders by category"
+},
 "Pagination": {
   "previous": "Previous",
   "next": "Next"

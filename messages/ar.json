@@ -56,6 +56,9 @@
   "deadline_asc": "الأقرب موعدًا",
   "deadline_desc": "الأبعد موعدًا"
 },
+"CategoryChart": {
+  "title": "المناقصات حسب الفئة"
+},
 "Pagination": {
   "previous": "السابق",
   "next": "التالي"
