@@ -70,3 +70,11 @@ Filtering, sorting and pagination run in the API, so the chart counts cover all 
 - Arabic letter normalization in search.
 - Pagination ellipsis for larger datasets.
 - Accessibility improvements and dark mode.
+
+## Not finished
+
+Nothing from the brief was left out.
+
+## Time spent
+
+About 3 hours.
