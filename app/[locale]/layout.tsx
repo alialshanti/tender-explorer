@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { DirectionProvider } from "@/components/ui/direction";
 import { routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/layout/site-header";
+import { QueryProvider } from "@/components/query-provider";
 import "../globals.css";
 
 const readexPro = Readex_Pro({
@@ -29,10 +30,12 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
     <html lang={locale} dir={dir} className={`${readexPro.variable} h-full antialiased`}>
       <body className="min-h-full">
         <NextIntlClientProvider>
-          <DirectionProvider direction={dir}>
-          <SiteHeader />
-            <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
-          </DirectionProvider>
+          <QueryProvider>
+            <DirectionProvider direction={dir}>
+              <SiteHeader />
+              <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
+            </DirectionProvider>
+          </QueryProvider>
         </NextIntlClientProvider>
       </body>
     </html>

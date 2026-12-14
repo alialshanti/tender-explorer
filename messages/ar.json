@@ -9,7 +9,10 @@
     "switchLanguage": "English"
   },
   "TendersPage": {
-    "title": "المناقصات"
+    "title": "المناقصات",
+    "error": "تعذّر تحميل المناقصات.",
+    "emptyTitle": "لا توجد مناقصات مطابقة",
+    "emptyDescription": "جرّب تغيير البحث أو الفلاتر."
   },
   "SavedPage": {
     "title": "المناقصات المحفوظة"

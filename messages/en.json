@@ -9,7 +9,10 @@
     "switchLanguage": "العربية"
   },
   "TendersPage": {
-    "title": "Tenders"
+    "title": "Tenders",
+    "error": "Couldn't load tenders.",
+    "emptyTitle": "No matching tenders",
+    "emptyDescription": "Try changing your search or filters."
   },
   "SavedPage": {
     "title": "Saved tenders"
