@@ -1,5 +1,6 @@
-import { redirect } from "next/navigation";
+import { getLocale } from "next-intl/server";
+import { redirect } from "@/i18n/navigation";
 
-export default function HomePage() {
-  redirect("/tenders");
+export default async function HomePage() {
+  redirect({ href: "/tenders", locale: await getLocale() });
 }
