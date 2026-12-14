@@ -2,6 +2,8 @@
 
 A Next.js app for browsing government tenders. Search, filter, sort, save tenders, and switch between Arabic and English.
 
+**Live demo:** https://tender-explorer.vercel.app/tenders
+
 ## Getting started
 
 Requires Node.js 20.9 or newer.
