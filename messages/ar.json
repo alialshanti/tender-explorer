@@ -41,6 +41,16 @@
   "madinah": "المدينة المنورة",
   "qassim": "القصيم",
   "asir": "عسير"
+},"Filters": {
+  "search": "البحث",
+  "searchPlaceholder": "ابحث بعنوان المناقصة",
+  "category": "الفئة",
+  "status": "الحالة",
+  "region": "المنطقة",
+  "sort": "الترتيب",
+  "all": "الكل",
+  "deadline_asc": "الأقرب موعدًا",
+  "deadline_desc": "الأبعد موعدًا"
 }
 
 }

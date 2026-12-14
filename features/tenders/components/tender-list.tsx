@@ -7,11 +7,16 @@ import type { Locale } from "@/i18n/routing";
 import { useTenders } from "../hooks/use-tenders";
 import { TenderCard } from "./tender-card";
 import { TenderListSkeleton } from "./tender-list-skeleton";
+import { useTenderFilters } from "../hooks/use-tender-filters";
 
 export function TenderList() {
   const t = useTranslations("TendersPage");
   const locale = useLocale() as Locale;
-  const { data, isPending, isError, refetch } = useTenders({ locale });
+const { searchParams } = useTenderFilters();
+const { data, isPending, isError, refetch } = useTenders({
+  ...Object.fromEntries(searchParams),
+  locale,
+});
 
   if (isPending) {
     return <TenderListSkeleton />;

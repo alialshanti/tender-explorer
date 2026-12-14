@@ -40,5 +40,15 @@
   "madinah": "Madinah",
   "qassim": "Qassim",
   "asir": "Asir"
+},"Filters": {
+  "search": "Search",
+  "searchPlaceholder": "Search by tender title",
+  "category": "Category",
+  "status": "Status",
+  "region": "Region",
+  "sort": "Sort",
+  "all": "All",
+  "deadline_asc": "Soonest deadline",
+  "deadline_desc": "Latest deadline"
 }
 }
