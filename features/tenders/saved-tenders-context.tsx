@@ -65,10 +65,10 @@ export function SavedTendersProvider({ children }: { children: ReactNode }) {
     return savedIds.includes(id);
   }
 
+  // Reads the stored ids, not the rendered ones, so two quick toggles never lose one.
   function toggleSaved(id: string) {
-    writeSavedIds(
-      isSaved(id) ? savedIds.filter((savedId) => savedId !== id) : [...savedIds, id],
-    );
+    const ids = parseSavedIds(getSnapshot());
+    writeSavedIds(ids.includes(id) ? ids.filter((savedId) => savedId !== id) : [...ids, id]);
   }
 
   return (

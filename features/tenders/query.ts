@@ -1,7 +1,7 @@
 import { CATEGORIES, PAGE_SIZE } from "./constants";
 import type { SortOrder, Tender, TenderCategory, TenderQuery } from "./schema";
 
-export type CategoryCounts = Record<TenderCategory, number>;
+type CategoryCounts = Record<TenderCategory, number>;
 
 export type TendersResponse = {
   items: Tender[];
@@ -12,7 +12,7 @@ export type TendersResponse = {
   categoryCounts: CategoryCounts;
 };
 
-export function filterTenders(tenders: Tender[], query: TenderQuery): Tender[] {
+function filterTenders(tenders: Tender[], query: TenderQuery): Tender[] {
   const { locale, q, category, status, region, ids } = query;
   const searchTerm = q.toLocaleLowerCase(locale);
 
@@ -26,7 +26,7 @@ export function filterTenders(tenders: Tender[], query: TenderQuery): Tender[] {
   );
 }
 
-export function sortTenders(tenders: Tender[], sort: SortOrder): Tender[] {
+function sortTenders(tenders: Tender[], sort: SortOrder): Tender[] {
   const direction = sort === "deadline_asc" ? 1 : -1;
 
   return [...tenders].sort(
@@ -34,7 +34,7 @@ export function sortTenders(tenders: Tender[], sort: SortOrder): Tender[] {
   );
 }
 
-export function countByCategory(tenders: Tender[]): CategoryCounts {
+function countByCategory(tenders: Tender[]): CategoryCounts {
   const counts = Object.fromEntries(CATEGORIES.map((category) => [category, 0])) as CategoryCounts;
 
   for (const tender of tenders) {

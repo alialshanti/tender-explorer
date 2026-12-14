@@ -7,7 +7,7 @@ const localizedTextSchema = z.object({
   en: z.string().min(1),
 });
 
-export const tenderSchema = z.object({
+const tenderSchema = z.object({
   id: z.string().min(1),
   title: localizedTextSchema,
   agency: localizedTextSchema,
@@ -26,7 +26,6 @@ export const tendersSchema = z.array(tenderSchema);
 export type Tender = z.infer<typeof tenderSchema>;
 export type TenderCategory = Tender["category"];
 export type TenderStatus = Tender["status"];
-export type TenderRegion = Tender["region"];
 
 
 
