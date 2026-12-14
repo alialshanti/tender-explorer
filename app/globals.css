@@ -7,8 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-readex);
-  --font-heading: var(--font-readex);
+  --font-sans: "Readex Pro", system-ui, sans-serif;
+  --font-heading: "Readex Pro", system-ui, sans-serif;
   --color-highlight: var(--highlight);
   --color-status-open: var(--status-open);
   --color-status-closing-soon: var(--status-closing-soon);
