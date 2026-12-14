@@ -1,3 +1,17 @@
+import { useId } from "react";
+import { useDirection } from "@/components/ui/direction";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+// Base UI Select treats "" as "no selection", so the "All" option uses this value instead.
+const ALL_VALUE = "all";
+
 type FilterSelectProps = {
   label: string;
   value: string;
@@ -6,20 +20,35 @@ type FilterSelectProps = {
 };
 
 export function FilterSelect({ label, value, options, onChange }: FilterSelectProps) {
+  const id = useId();
+  const direction = useDirection();
+
+  const items = options.map((option) => ({
+    value: option.value || ALL_VALUE,
+    label: option.label,
+  }));
+
   return (
-    <label className="flex flex-col gap-1 text-sm">
-      <span className="text-muted-foreground">{label}</span>
-      <select
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="h-9 rounded-md border bg-card px-2"
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={id} className="font-normal text-muted-foreground">
+        {label}
+      </Label>
+      <Select
+        items={items}
+        value={value || ALL_VALUE}
+        onValueChange={(selected) => onChange(selected === ALL_VALUE ? "" : (selected ?? ""))}
       >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </label>
+        <SelectTrigger id={id} className="w-full bg-card">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent dir={direction}>
+          {items.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
   );
 }

@@ -1,5 +1,7 @@
 import { Search } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 type SearchInputProps = {
   label: string;
@@ -9,6 +11,7 @@ type SearchInputProps = {
 };
 
 export function SearchInput({ label, placeholder, value, onChange }: SearchInputProps) {
+  const id = useId();
   const [text, setText] = useState(value);
 
   useEffect(() => {
@@ -22,18 +25,21 @@ export function SearchInput({ label, placeholder, value, onChange }: SearchInput
   }, [text, value, onChange]);
 
   return (
-    <label className="flex flex-col gap-1 text-sm">
-      <span className="text-muted-foreground">{label}</span>
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={id} className="font-normal text-muted-foreground">
+        {label}
+      </Label>
       <div className="relative">
-        <Search className="absolute start-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <input
+        <Search className="pointer-events-none absolute start-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          id={id}
           type="search"
           value={text}
           placeholder={placeholder}
           onChange={(event) => setText(event.target.value)}
-          className="h-9 w-full rounded-md border bg-card ps-8 pe-2"
+          className="bg-card ps-8"
         />
       </div>
-    </label>
+    </div>
   );
 }
