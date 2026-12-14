@@ -20,6 +20,27 @@
   ,
   "Common": {
   "retry": "إعادة المحاولة"
+},"Status": {
+  "open": "مفتوحة",
+  "closing_soon": "تُغلق قريبًا",
+  "closed": "مغلقة",
+  "awarded": "تمت الترسية"
+},
+"Category": {
+  "it": "تقنية المعلومات",
+  "construction": "إنشاءات",
+  "healthcare": "رعاية صحية",
+  "consulting": "استشارات",
+  "maintenance": "صيانة",
+  "supplies": "توريدات"
+},
+"Region": {
+  "riyadh": "الرياض",
+  "makkah": "مكة المكرمة",
+  "eastern": "المنطقة الشرقية",
+  "madinah": "المدينة المنورة",
+  "qassim": "القصيم",
+  "asir": "عسير"
 }
-  
+
 }

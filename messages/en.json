@@ -19,5 +19,26 @@
   },
   "Common": {
   "retry": "Try again"
+},"Status": {
+  "open": "Open",
+  "closing_soon": "Closing soon",
+  "closed": "Closed",
+  "awarded": "Awarded"
+},
+"Category": {
+  "it": "IT",
+  "construction": "Construction",
+  "healthcare": "Healthcare",
+  "consulting": "Consulting",
+  "maintenance": "Maintenance",
+  "supplies": "Supplies"
+},
+"Region": {
+  "riyadh": "Riyadh",
+  "makkah": "Makkah",
+  "eastern": "Eastern Province",
+  "madinah": "Madinah",
+  "qassim": "Qassim",
+  "asir": "Asir"
 }
 }

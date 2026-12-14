@@ -5,6 +5,8 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorState } from "@/components/shared/error-state";
 import type { Locale } from "@/i18n/routing";
 import { useTenders } from "../hooks/use-tenders";
+import { TenderCard } from "./tender-card";
+import { TenderListSkeleton } from "./tender-list-skeleton";
 
 export function TenderList() {
   const t = useTranslations("TendersPage");
@@ -12,7 +14,7 @@ export function TenderList() {
   const { data, isPending, isError, refetch } = useTenders({ locale });
 
   if (isPending) {
-    return null;
+    return <TenderListSkeleton />;
   }
 
   if (isError) {
@@ -25,9 +27,11 @@ export function TenderList() {
 
   return (
     <ul className="space-y-3">
-      {data.items.map((tender) => (
-        <li key={tender.id}>{tender.title[locale]}</li>
-      ))}
+        {data.items.map((tender) => (
+        <li key={tender.id}>
+            <TenderCard tender={tender} />
+        </li>
+        ))}
     </ul>
   );
 }
