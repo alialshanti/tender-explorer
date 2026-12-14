@@ -6,6 +6,7 @@ import { DirectionProvider } from "@/components/ui/direction";
 import { routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/layout/site-header";
 import { QueryProvider } from "@/components/query-provider";
+import { SavedTendersProvider } from "@/features/tenders/saved-tenders-context";
 import "../globals.css";
 
 const readexPro = Readex_Pro({
@@ -31,10 +32,12 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
       <body className="min-h-full">
         <NextIntlClientProvider>
           <QueryProvider>
-            <DirectionProvider direction={dir}>
-              <SiteHeader />
-              <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
-            </DirectionProvider>
+            <SavedTendersProvider>
+              <DirectionProvider direction={dir}>
+                <SiteHeader />
+                <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
+              </DirectionProvider>
+            </SavedTendersProvider>
           </QueryProvider>
         </NextIntlClientProvider>
       </body>
